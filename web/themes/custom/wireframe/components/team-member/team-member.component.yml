@@ -1,0 +1,28 @@
+name: Team Member
+description: 'Team member card displaying image, name and role.'
+status: stable
+props:
+  type: object
+  properties:
+    image:
+      type: object
+      title: Image
+      properties:
+        url:
+          type: string
+        alt:
+          type: string
+    name:
+      type: ['string', 'null']
+      title: Name
+    role:
+      type: ['string', 'null']
+      title: Role
+    linkedin:
+      type: ['string', 'null']
+    twitter:
+      type: ['string', 'null']
+    instagram:
+      type: ['string', 'null']
+    facebook:
+      type: ['string', 'null']

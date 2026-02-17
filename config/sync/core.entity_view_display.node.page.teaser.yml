@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.teaser
+    - field.field.node.page.field_my_lovely_team
     - field.field.node.page.field_paragraphs
     - node.type.page
   module:
@@ -19,4 +20,5 @@ content:
     weight: 101
     region: content
 hidden:
+  field_my_lovely_team: true
   field_paragraphs: true

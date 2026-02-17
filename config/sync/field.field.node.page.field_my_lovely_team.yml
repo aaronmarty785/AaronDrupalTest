@@ -1,0 +1,48 @@
+uuid: 9110843f-1e04-4cdf-9e51-2e9b885a0d33
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_my_lovely_team
+    - node.type.page
+    - paragraphs.paragraphs_type.team
+    - paragraphs.paragraphs_type.team_member
+  module:
+    - entity_reference_revisions
+id: node.page.field_my_lovely_team
+field_name: field_my_lovely_team
+entity_type: node
+bundle: page
+label: 'My Lovely Team'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      team: team
+      team_member: team_member
+    negate: 0
+    target_bundles_drag_drop:
+      button:
+        weight: 7
+        enabled: false
+      callout:
+        weight: 8
+        enabled: false
+      heading:
+        weight: 9
+        enabled: false
+      section:
+        weight: 10
+        enabled: false
+      team:
+        weight: 11
+        enabled: true
+      team_member:
+        weight: 12
+        enabled: true
+field_type: entity_reference_revisions

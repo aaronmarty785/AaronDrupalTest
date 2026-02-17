@@ -1,0 +1,76 @@
+uuid: 42e9379a-20dc-49f4-ac42-09c96fd70d67
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.team_member.field_facebook
+    - field.field.paragraph.team_member.field_image
+    - field.field.paragraph.team_member.field_instagram
+    - field.field.paragraph.team_member.field_linkedin
+    - field.field.paragraph.team_member.field_name
+    - field.field.paragraph.team_member.field_role
+    - field.field.paragraph.team_member.field_twitter
+    - paragraphs.paragraphs_type.team_member
+id: paragraph.team_member.default
+targetEntityType: paragraph
+bundle: team_member
+mode: default
+content:
+  field_facebook:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_instagram:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_linkedin:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_name:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_role:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_twitter:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+hidden: {  }

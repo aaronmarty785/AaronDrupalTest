@@ -1,0 +1,21 @@
+uuid: 7ed9775c-269d-43fd-9925-d442a86ccd7f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_reverse_layout
+    - paragraphs.paragraphs_type.callout
+id: paragraph.callout.field_reverse_layout
+field_name: field_reverse_layout
+entity_type: paragraph
+bundle: callout
+label: 'Reverse layout'
+description: ''
+required: null
+translatable: null
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

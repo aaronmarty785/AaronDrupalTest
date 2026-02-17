@@ -1,0 +1,23 @@
+uuid: 0a5f5e7a-e22e-47aa-b5d3-930619f77a55
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_team_members
+    - paragraphs.paragraphs_type.team
+  module:
+    - entity_reference_revisions
+id: paragraph.team.field_team_members
+field_name: field_team_members
+entity_type: paragraph
+bundle: team
+label: 'Team Members'
+description: ''
+required: null
+translatable: null
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings: {  }
+field_type: entity_reference_revisions

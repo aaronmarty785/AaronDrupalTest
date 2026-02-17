@@ -17,7 +17,7 @@
 ] %}
 
 <div {{ attributes.addClass(callout_classes) }}>
-  <div class="flex flex-col gap-8 lg:flex-row lg:items-center">
+  <div class="flex {{ reversed ? 'flex-col-reverse lg:flex-row-reverse' : 'flex-col lg:flex-row' }} gap-8 lg:items-center">
     <div class="{{ content_classes|join(' ') }}">
       {% if heading %}
         {{ include('wireframe:heading', heading, with_context = false) }}

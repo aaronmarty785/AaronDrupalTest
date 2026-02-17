@@ -1,0 +1,19 @@
+uuid: 95ba89d4-93c5-4b91-9e50-5834ac5726f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_facebook
+    - paragraphs.paragraphs_type.team_member
+id: paragraph.team_member.field_facebook
+field_name: field_facebook
+entity_type: paragraph
+bundle: team_member
+label: Facebook
+description: ''
+required: null
+translatable: null
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

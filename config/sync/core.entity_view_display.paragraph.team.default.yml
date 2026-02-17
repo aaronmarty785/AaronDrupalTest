@@ -1,0 +1,33 @@
+uuid: 0a10dfe1-29d7-4c6f-a624-757afb09cbe2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.team.field_team_members
+    - field.field.paragraph.team.field_title
+    - paragraphs.paragraphs_type.team
+  module:
+    - entity_reference_revisions
+id: paragraph.team.default
+targetEntityType: paragraph
+bundle: team
+mode: default
+content:
+  field_team_members:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

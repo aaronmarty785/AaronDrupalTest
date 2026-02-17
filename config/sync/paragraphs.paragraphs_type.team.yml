@@ -1,0 +1,10 @@
+uuid: 5a7c3481-1463-453e-9b57-00a66165b57f
+langcode: en
+status: true
+dependencies: {  }
+id: team
+label: Team
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

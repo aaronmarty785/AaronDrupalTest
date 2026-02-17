@@ -1,0 +1,19 @@
+uuid: cf77a4f3-1902-4001-ae82-bb5f07a50645
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_instagram
+    - paragraphs.paragraphs_type.team_member
+id: paragraph.team_member.field_instagram
+field_name: field_instagram
+entity_type: paragraph
+bundle: team_member
+label: Instagram
+description: ''
+required: null
+translatable: null
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

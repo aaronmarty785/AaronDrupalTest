@@ -1,0 +1,19 @@
+uuid: 0fbdcf5c-3e0c-43eb-8709-582267b1ca2e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_twitter
+    - paragraphs.paragraphs_type.team_member
+id: paragraph.team_member.field_twitter
+field_name: field_twitter
+entity_type: paragraph
+bundle: team_member
+label: Twitter
+description: ''
+required: null
+translatable: null
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

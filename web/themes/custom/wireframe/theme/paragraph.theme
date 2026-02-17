@@ -64,5 +64,40 @@ function wireframe_preprocess_paragraph__callout(array &$variables): void {
       'alt' => $paragraph->get('field_image')->entity->get('field_media_image')->first()->alt ?? '',
     ],
     'buttons' => $button_list,
+    'reversed' => (bool) $paragraph->get('field_reverse_layout')->value,
+  ];
+}
+
+/**
+ * Prepares variables for team member paragraph templates.
+ */
+function wireframe_preprocess_paragraph__team_member(array &$variables): void {
+  $paragraph = $variables['paragraph'] ?? NULL;
+
+  $image_uri = '';
+  $image_alt = '';
+  
+  if ($paragraph->hasField('field_image') && !$paragraph->get('field_image')->isEmpty()) {
+    $media = $paragraph->get('field_image')->entity;
+    if ($media && $media->hasField('field_media_image') && !$media->get('field_media_image')->isEmpty()) {
+      $file = $media->get('field_media_image')->entity;
+      if ($file) {
+        $image_uri = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
+        $image_alt = $media->get('field_media_image')->first()->alt ?? '';
+      }
+    }
+  }
+
+  $variables['component_props'] = [
+    'name' => $paragraph->get('field_name')->value ?? NULL,
+    'role' => $paragraph->get('field_role')->value ?? NULL,
+    'image' => [
+      'url' => $image_uri,
+      'alt' => $image_alt,
+    ],
+    'linkedin' => $paragraph->get('field_linkedin')->value ?? NULL,
+    'twitter' => $paragraph->get('field_twitter')->value ?? NULL,
+    'instagram' => $paragraph->get('field_instagram')->value ?? NULL,
+    'facebook' => $paragraph->get('field_facebook')->value ?? NULL,
   ];
 }

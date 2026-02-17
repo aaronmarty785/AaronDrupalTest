@@ -7,6 +7,7 @@ dependencies:
     - field.field.paragraph.callout.field_content
     - field.field.paragraph.callout.field_heading_para
     - field.field.paragraph.callout.field_image
+    - field.field.paragraph.callout.field_reverse_layout
     - paragraphs.paragraphs_type.callout
   module:
     - entity_reference_revisions
@@ -49,5 +50,15 @@ content:
       link: false
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_reverse_layout:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 4
     region: content
 hidden: {  }

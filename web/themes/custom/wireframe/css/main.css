@@ -7,7 +7,7 @@
 @source "../components/**/*.stories.yml";
 
 /* Safelist — force-include dynamically-used classes */
-@source inline("hidden bg-gray-100 max-w-none pt-4 pt-8 pt-10 pt-14 pt-20 pt-24 pt-38 pb-4 pb-8 pb-10 pb-14 pb-20 pb-24 pb-38 gap-4 gap-8 gap-10 gap-14 gap-20 gap-24 gap-38 before:bg-black/25 before:bg-black/50 before:bg-black/75");
+@source inline("hidden bg-gray-100 max-w-none pt-4 pt-8 pt-10 pt-14 pt-20 pt-24 pt-38 pb-4 pb-8 pb-10 pb-14 pb-20 pb-24 pb-38 gap-4 gap-8 gap-10 gap-14 gap-20 gap-24 gap-38 before:bg-black/25 before:bg-black/50 before:bg-black/75 lg:flex-row-reverse flex-col-reverse");
 
 @theme {
   /* Breakpoints */
