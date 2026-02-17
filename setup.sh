@@ -166,17 +166,39 @@ echo -e "${YELLOW}Step 10: Clearing cache and running database updates...${NC}"
 echo -e "${GREEN}✓ Cache cleared and database updated${NC}"
 echo ""
 
+# Step 11: Install theme dependencies and build
+echo -e "${YELLOW}Step 11: Installing theme dependencies and building CSS...${NC}"
+if [ -d "web/themes/custom/wireframe" ]; then
+    cd web/themes/custom/wireframe
+
+    # Install npm dependencies
+    echo "Running npm install..."
+    npm install
+
+    # Build the theme
+    echo "Building theme CSS..."
+    npm run build
+
+    cd /var/www/html
+    echo -e "${GREEN}✓ Theme dependencies installed and CSS built${NC}"
+else
+    echo -e "${YELLOW}⚠ Theme directory not found - skipping theme build${NC}"
+fi
+echo ""
+
 echo "=========================================="
 echo -e "${GREEN}Setup Complete!${NC}"
 echo "=========================================="
 echo ""
+echo "Your Drupal site is ready!"
+echo ""
 echo "Next steps:"
-echo "1. Compile the theme by running (from your host machine):"
-echo "   nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch"
+echo "1. Open your site in the browser at http://localhost:8000"
 echo ""
-echo "2. Open your site in the browser at http://localhost:8000"
+echo "2. Log in with: admin / admin (change this password!)"
 echo ""
-echo "3. Drupal admin account: admin / admin (change this!)"
+echo "3. To watch for theme changes, run from within the container:"
+echo "   cd web/themes/custom/wireframe && npm run watch"
 echo ""
 echo "4. Create a new branch to begin development"
 echo ""

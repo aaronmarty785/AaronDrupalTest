@@ -4,8 +4,7 @@ Drupal site with wireframe theme for rapid prototyping.
 
 ## Requirements
 
-- Docker
-- Node v20 (nvm use 20)
+- Docker (or Colima for macOS)
 
 ## Installation/Setup
 
@@ -16,12 +15,20 @@ Drupal site with wireframe theme for rapid prototyping.
 3. From the root of the site's directory, run `docker compose up -d` or `docker-compose up -d`
 4. Launch Docker CLI `docker exec -it wireframe bash` or in Docker Desktop (Open in Terminal)
 5. Run the automated setup script: `./setup.sh`
-6. Compile theme: From the root of the site's directory (on your host machine), run:
-   ```bash
-   nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch
-   ```
-7. Open your site in the browser at **http://localhost:8000** to make sure everything is working correctly
+   - This will install Composer dependencies, configure Drupal, import the database, extract files, and build the theme
+6. Open your site in the browser at **http://localhost:8000**
+7. Log in with `admin` / `admin` (change this password!)
 8. Create a new branch to begin development
+
+### Theme Development
+
+The Docker container includes Node.js v20 and npm. To watch for theme changes:
+
+1. Enter the Docker container: `docker exec -it wireframe bash`
+2. Navigate to the theme: `cd web/themes/custom/wireframe`
+3. Run the watch command: `npm run watch`
+
+This will automatically rebuild the CSS when you make changes to the theme files.
 
 ### Manual Setup
 
@@ -75,7 +82,13 @@ If you prefer to set up manually or need to troubleshoot:
     drush -r web cache:rebuild
     drush -r web updatedb --yes
     ```
-14. Compile theme: From the root of the site's directory, run `nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch`
+14. Install theme dependencies and build:
+    ```bash
+    cd web/themes/custom/wireframe
+    npm install
+    npm run build
+    cd /var/www/html
+    ```
 15. Open your site in the browser to make sure everything is working correctly
 16. Create a new branch to begin development
 
