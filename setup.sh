@@ -121,31 +121,49 @@ chmod 644 web/sites/default/settings.local.php
 echo -e "${GREEN}✓ File permissions set${NC}"
 echo ""
 
-# Step 8: Install Drupal
-echo -e "${YELLOW}Step 8: Installing Drupal...${NC}"
-echo "This may take a few minutes..."
+# Step 8: Import database
+echo -e "${YELLOW}Step 8: Importing database...${NC}"
+if [ -f "database.sql" ]; then
+    echo "Importing database.sql..."
+    # Drop all tables first to ensure clean import
+    ./vendor/bin/drush -r web sql:drop --yes 2>/dev/null || true
+
+    # Import the database dump
+    ./vendor/bin/drush -r web sql:cli < database.sql
+
+    echo -e "${GREEN}✓ Database imported successfully${NC}"
+else
+    echo -e "${RED}✗ database.sql not found!${NC}"
+    echo "Please ensure database.sql is in the project root directory."
+    exit 1
+fi
 echo ""
 
-# Check if Drupal is already installed
-if ./vendor/bin/drush -r web status bootstrap 2>/dev/null | grep -q "Successful"; then
-    echo -e "${GREEN}✓ Drupal is already installed${NC}"
-else
-    echo "Installing Drupal with standard profile..."
-    # URL encode the password: # = %23, ! = %21, @ = %40
-    ./vendor/bin/drush -r web site:install standard \
-        --db-url='mysql://wireframe:m3c%40Z4p%23As7w%21P@wireframe_db:3306/wireframe' \
-        --site-name="Wireframe" \
-        --account-name=admin \
-        --account-pass=admin \
-        --yes
+# Step 9: Extract files
+echo -e "${YELLOW}Step 9: Extracting files...${NC}"
+if [ -f "files.zip" ]; then
+    # Create files directory if it doesn't exist
+    mkdir -p web/sites/default/files
 
-    echo -e "${GREEN}✓ Drupal installed successfully${NC}"
-    echo ""
-    echo -e "${YELLOW}Login credentials:${NC}"
-    echo "  Username: admin"
-    echo "  Password: admin"
-    echo "  ${RED}IMPORTANT: Change this password immediately!${NC}"
+    # Extract files
+    echo "Extracting files.zip to web/sites/default/files..."
+    unzip -q -o files.zip -d web/sites/default/
+
+    # Set proper permissions
+    chmod -R 755 web/sites/default/files
+
+    echo -e "${GREEN}✓ Files extracted successfully${NC}"
+else
+    echo -e "${YELLOW}⚠ files.zip not found - skipping file extraction${NC}"
+    echo "If you have files to import, place files.zip in the project root and re-run this script."
 fi
+echo ""
+
+# Step 10: Clear cache and update database
+echo -e "${YELLOW}Step 10: Clearing cache and running database updates...${NC}"
+./vendor/bin/drush -r web cache:rebuild
+./vendor/bin/drush -r web updatedb --yes
+echo -e "${GREEN}✓ Cache cleared and database updated${NC}"
 echo ""
 
 echo "=========================================="
@@ -158,7 +176,7 @@ echo "   nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run 
 echo ""
 echo "2. Open your site in the browser at http://localhost:8000"
 echo ""
-echo "3. Log in with username 'admin' and password 'admin' (change this!)"
+echo "3. Drupal admin account: admin / admin (change this!)"
 echo ""
 echo "4. Create a new branch to begin development"
 echo ""

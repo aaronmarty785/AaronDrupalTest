@@ -12,15 +12,16 @@ Drupal site with wireframe theme for rapid prototyping.
 ### Quick Setup (Recommended)
 
 1. Clone the repo
-2. From the root of the site's directory, run `docker compose up -d` or `docker-compose up -d`
-3. Launch Docker CLI `docker exec -it wireframe bash` or in Docker Desktop (Open in Terminal)
-4. Run the automated setup script: `./setup.sh`
-5. Compile theme: From the root of the site's directory (on your host machine), run:
+2. Ensure `database.sql` and `files.zip` are in the project root directory
+3. From the root of the site's directory, run `docker compose up -d` or `docker-compose up -d`
+4. Launch Docker CLI `docker exec -it wireframe bash` or in Docker Desktop (Open in Terminal)
+5. Run the automated setup script: `./setup.sh`
+6. Compile theme: From the root of the site's directory (on your host machine), run:
    ```bash
    nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch
    ```
-6. Open your site in the browser at **http://localhost:8000** to make sure everything is working correctly
-7. Create a new branch to begin development
+7. Open your site in the browser at **http://localhost:8000** to make sure everything is working correctly
+8. Create a new branch to begin development
 
 ### Manual Setup
 
@@ -60,9 +61,23 @@ If you prefer to set up manually or need to troubleshoot:
     );
     $settings['config_sync_directory'] = '../config/sync';
     ```
-11. Compile theme: From the root of the site's directory, run `nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch`
-12. Open your site in the browser to make sure everything is working correctly
-13. Create a new branch to begin development
+11. Import the database:
+    ```bash
+    drush -r web sql:cli < database.sql
+    ```
+12. Extract files (if you have files.zip):
+    ```bash
+    unzip -o files.zip -d web/sites/default/
+    chmod -R 755 web/sites/default/files
+    ```
+13. Clear cache and run database updates:
+    ```bash
+    drush -r web cache:rebuild
+    drush -r web updatedb --yes
+    ```
+14. Compile theme: From the root of the site's directory, run `nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch`
+15. Open your site in the browser to make sure everything is working correctly
+16. Create a new branch to begin development
 
 ## Notes
 
