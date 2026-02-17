@@ -12,7 +12,11 @@ Drupal site with wireframe theme for rapid prototyping.
 
 1. Clone the repo
 2. Ensure `database.sql` and `files.zip` are in the project root directory
-3. From the root of the site's directory, run `docker compose up -d` or `docker-compose up -d`
+3. From the root of the site's directory, run:
+   ```bash
+   docker compose build
+   docker compose up -d
+   ```
 4. Launch Docker CLI `docker exec -it wireframe bash` or in Docker Desktop (Open in Terminal)
 5. Run the automated setup script: `./setup.sh`
    - This will install Composer dependencies, configure Drupal, import the database, extract files, and build the theme
