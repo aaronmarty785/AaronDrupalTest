@@ -144,7 +144,7 @@ echo -e "${YELLOW}Step 9: Extracting files...${NC}"
 if [ -f "files.zip" ]; then
     # Remove existing files directory if it exists
     rm -rf web/sites/default/files
-    
+
     # Create files directory if it doesn't exist
     mkdir -p web/sites/default/files
 
@@ -153,7 +153,7 @@ if [ -f "files.zip" ]; then
     unzip -q -o files.zip -d web/sites/default/
 
     # Set proper permissions
-    chmod -R 755 web/sites/default/files
+    # chmod -R 755 web/sites/default/files
 
     echo -e "${GREEN}✓ Files extracted successfully${NC}"
 else
