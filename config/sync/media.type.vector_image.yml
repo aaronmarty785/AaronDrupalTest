@@ -1,0 +1,18 @@
+uuid: 8a97d805-a230-4151-a152-32047f7bf57e
+langcode: en
+status: true
+dependencies:
+  module:
+    - svg_image_field
+_core:
+  default_config_hash: WEHHgwoKfRdIWK7gpV1_xA_oewB8eIHnZD737um_E2Y
+id: vector_image
+label: 'Vector image'
+description: 'A locally hosted Scalable Vector Graphics file.'
+source: svg
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_svg
+field_map:
+  name: name

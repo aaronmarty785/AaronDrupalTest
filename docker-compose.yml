@@ -1,0 +1,40 @@
+services:
+  php-apache-environment:
+    container_name: wireframe
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    depends_on:
+      - wireframe_db
+    volumes:
+      - ./:/var/www/html/:cached
+      - ./.docker/tmp:/tmp
+    ports:
+      - 8000:80
+
+  phpmyadmin:
+    container_name: wireframe_phpadmin
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - '8080:80'
+    restart: always
+    environment:
+      PMA_HOST: wireframe_db
+    depends_on:
+      - wireframe_db
+
+  wireframe_db:
+    container_name: wireframe_db
+    image: mariadb
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: m4R*Dw9@sX#N5b
+      MARIADB_DATABASE: wireframe
+      MARIADB_USER: wireframe
+      MARIADB_PASSWORD: m3c@Z4p#As7w!P
+    ports:
+      - "9906:3306"
+    volumes:
+      - ./.docker/db-data:/var/lib/mysql
+      - ./.docker/db-tmp:/tmp
+      - ./.docker/initdb:/docker-entrypoint-initdb.d

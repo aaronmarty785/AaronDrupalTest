@@ -1,0 +1,24 @@
+uuid: 3b1aeb0d-27c0-4d9a-9677-bd98a73d5ca7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.heading.field_heading_tag
+    - field.field.paragraph.heading.field_headline
+    - paragraphs.paragraphs_type.heading
+  module:
+    - text
+id: paragraph.heading.default
+targetEntityType: paragraph
+bundle: heading
+mode: default
+content:
+  field_headline:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_heading_tag: true

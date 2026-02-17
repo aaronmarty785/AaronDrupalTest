@@ -1,0 +1,14 @@
+uuid: b9517fb4-f997-4566-9509-578a3a70b338
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.section.field_background_color
+    - paragraphs.paragraphs_type.section
+id: paragraph.section.default
+targetEntityType: paragraph
+bundle: section
+mode: default
+content: {  }
+hidden:
+  field_background_color: true

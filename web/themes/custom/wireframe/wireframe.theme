@@ -1,0 +1,14 @@
+<?php
+
+/**
+ * @file
+ * 
+ * Do not add custom theme functions to this file.
+ * Theme functions should be created in the /theme directory in a well named file.
+ */
+
+// Load theme files from the theme directory.
+$includes_path = __DIR__ . '/theme/*.theme';
+foreach (glob($includes_path) as $file) {
+  require_once __DIR__ . '/theme/' . basename($file);
+}

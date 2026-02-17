@@ -1,0 +1,25 @@
+uuid: 382384b4-18c4-4640-8117-f4b542f7624f
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - wireframe
+id: wireframe_footer
+theme: wireframe
+region: footer_menu_1
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: Footer
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

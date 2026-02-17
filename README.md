@@ -1,0 +1,78 @@
+# Wireframe
+
+Drupal site with wireframe theme for rapid prototyping.
+
+## Requirements
+
+- Docker
+- Node v20 (nvm use 20)
+
+## Installation/Setup
+
+### Quick Setup (Recommended)
+
+1. Clone the repo
+2. From the root of the site's directory, run `docker compose up -d` or `docker-compose up -d`
+3. Launch Docker CLI `docker exec -it wireframe bash` or in Docker Desktop (Open in Terminal)
+4. Run the automated setup script: `./setup.sh`
+5. Compile theme: From the root of the site's directory (on your host machine), run:
+   ```bash
+   nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch
+   ```
+6. Open your site in the browser at **http://localhost:8000** to make sure everything is working correctly
+7. Create a new branch to begin development
+
+### Manual Setup
+
+If you prefer to set up manually or need to troubleshoot:
+
+1. Clone the repo
+2. From the root of the site's directory, run `docker compose up` or `docker-compose up`, depending on your docker tools
+3. Launch Docker CLI `docker exec -it wireframe bash` or in Docker Desktop (Open in Terminal)
+4. Run `composer install` from within the Docker CLI
+5. Copy /web/sites/example.settings.local.php to /web/sites/default/settings.local.php (note the directory change)
+6. Copy /web/sites/default/default.settings.php to /web/sites/default/settings.php
+7. Uncomment these lines near the end of settings.php:
+   ```php
+   if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
+     include $app_root . '/' . $site_path . '/settings.local.php';
+   }
+   ```
+8. Generate a new unique hash salt using Drush within the Docker CLI, make sure you are in the "web" directory:
+   ```bash
+   drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
+   ```
+9. Update the hash salt in settings.local.php with the value from the previous step:
+   ```php
+   $settings['hash_salt'] = 'paste-hash-from-previous-step-here';
+   ```
+10. Add the database configuration to the bottom of `settings.local.php`:
+    ```php
+    $databases['default']['default'] = array (
+      'database' => 'wireframe',
+      'username' => 'wireframe',
+      'password' => 'm3c@Z4p#As7w!P',
+      'prefix' => '',
+      'host' => 'wireframe_db',
+      'port' => '3306',
+      'namespace' => 'Drupal\\Core\\Database\\Driver\\mysql',
+      'driver' => 'mysql',
+    );
+    $settings['config_sync_directory'] = '../config/sync';
+    ```
+11. Compile theme: From the root of the site's directory, run `nvm use 20 && cd web/themes/custom/wireframe && npm install && npm run watch`
+12. Open your site in the browser to make sure everything is working correctly
+13. Create a new branch to begin development
+
+## Notes
+
+Everything in Drupal core is ignored, including the scaffold files.
+
+All configuration changes should be done locally in `settings.local.php` and `services.local.yml` and not commited to the repo. Sync the config after pushing to remote environments. You can override configuration per environment in `settings.local.php`.
+```
+$config['system.site']['page']['front'] = '/node/1';
+```
+
+This Drupal site utilizes Single Directory Components (SDC). This should be utilized whenever possible to limit code duplication.
+
+Paragraphs should be named with reusability in mind. For example, a paragraph that is built to display a grid of product benefits should not be called "Product Benefits" but something more generic like "Content Grid" so it can be used to display other content.

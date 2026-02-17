@@ -1,0 +1,10 @@
+uuid: fcc81860-403c-4eea-b2e8-a62628099537
+langcode: en
+status: true
+dependencies: {  }
+id: callout
+label: Callout
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

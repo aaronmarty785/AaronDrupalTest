@@ -1,0 +1,31 @@
+name: Button
+description: 'Reusable Tailwind-powered button/link.'
+status: stable
+props:
+  type: object
+  required:
+    - label
+  properties:
+    label:
+      type: string
+      title: Label
+    url:
+      type: string
+      title: URL
+    variant:
+      type: string
+      default: primary
+      enum:
+        - primary
+        - secondary
+    size:
+      type: string
+      default: md
+      enum:
+        - sm
+        - md
+        - lg
+slots:
+  icon:
+    title: Icon
+    description: Optional icon markup rendered before the label.

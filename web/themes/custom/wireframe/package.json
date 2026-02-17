@@ -1,0 +1,16 @@
+{
+  "name": "wireframe-theme",
+  "version": "1.0.0",
+  "description": "Front-end tooling for the Wireframe theme.",
+  "private": true,
+  "scripts": {
+    "build": "postcss ./css/main.css -o ./dist/main.css",
+    "watch": "postcss ./css/main.css -o ./dist/main.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "postcss": "^8.5.1",
+    "postcss-cli": "^11.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

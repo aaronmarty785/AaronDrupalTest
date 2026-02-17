@@ -1,0 +1,22 @@
+uuid: c78a530b-891b-473c-b57b-b60f11ea58e1
+langcode: en
+status: true
+dependencies:
+  theme:
+    - wireframe
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: wireframe_primary_local_tasks
+theme: wireframe
+region: actions
+weight: -3
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

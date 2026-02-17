@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a two-column layout.
+ *
+ * Available variables:
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content for this layout.
+ * - attributes: HTML attributes for the layout <div>.
+ *
+ * @ingroup themeable
+ */
+#}
+{%
+  set classes = [
+    'flex',
+    'flex-col',
+  ]
+%}
+{% if content %}
+  <div{{ attributes.addClass(classes) }}>
+    {% if content.top %}
+      <div>
+        {{ content.top }}
+      </div>
+    {% endif %}
+
+    <div class="flex flex-col md:flex-row gap-6">
+      {% if content.first %}
+        <div class="flex-1">
+          {{ content.first }}
+        </div>
+      {% endif %}
+
+      {% if content.second %}
+        <div class="flex-1">
+          {{ content.second }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if content.bottom %}
+      <div>
+        {{ content.bottom }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

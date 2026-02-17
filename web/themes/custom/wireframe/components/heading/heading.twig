@@ -1,0 +1,15 @@
+
+{% set tag = tag|default('h2') %}
+{% set tag_display = tag_display|default(false) %}
+
+{% set heading_classes = [
+  tag_display ? 'heading--' ~ tag_display : '',
+] %}
+
+{% if extra_classes is defined %}
+  {% set heading_classes = heading_classes|merge(extra_classes) %}
+{% endif %}
+
+{% set heading_attributes = create_attribute() %}
+
+<{{ tag }}{{ heading_attributes.addClass(heading_classes) }}>{{ label }}</{{ tag }}>

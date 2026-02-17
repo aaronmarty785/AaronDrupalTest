@@ -1,0 +1,23 @@
+name: Callout
+description: 'Flexible callout with optional content and media.'
+status: stable
+props:
+  type: object
+  properties:
+    heading:
+      type: ['object', 'null']
+      title: Heading
+    body:
+      type: string
+      title: Content
+    buttons:
+      type: ['array', 'null']
+      title: Buttons
+    image:
+      type: object
+      title: Image
+      properties:
+        url:
+          type: string
+        alt:
+          type: string

@@ -1,0 +1,55 @@
+{% set has_image = image is defined and image.url %}
+
+{% set callout_classes = [
+  'callout',
+  'relative overflow-hidden',
+] %}
+
+{% set content_classes = [
+  'flex flex-col gap-6',
+  has_image ? 'text-left items-start' : 'text-center items-center',
+  has_image ? 'lg:w-1/2' : 'w-full',
+] %}
+
+{% set button_wrapper_classes = [
+  'flex w-full gap-4',
+  has_image ? 'justify-start' : 'justify-center',
+] %}
+
+<div {{ attributes.addClass(callout_classes) }}>
+  <div class="flex flex-col gap-8 lg:flex-row lg:items-center">
+    <div class="{{ content_classes|join(' ') }}">
+      {% if heading %}
+        {{ include('wireframe:heading', heading, with_context = false) }}
+      {% endif %}
+
+      {% if body %}
+        <div class="text-base">
+          {{ body|check_markup('basic_html') }}
+        </div>
+      {% endif %}
+
+      {% if buttons is not empty %}
+        <div class="{{ button_wrapper_classes|join(' ') }}">
+          {% for button in buttons %}
+              {{ include('wireframe:button', {
+                label: button.label,
+                url: button.url,
+                variant: button.variant|default('primary'),
+              }, with_context = false) }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if has_image %}
+      <div class="relative overflow-hidden lg:w-1/2">
+        <img
+          src="{{ image.url }}"
+          alt="{{ image.alt|default('') }}"
+          class="h-full w-full object-contain"
+          loading="lazy" />
+      </div>
+    {% endif %}
+  </div>
+</div>

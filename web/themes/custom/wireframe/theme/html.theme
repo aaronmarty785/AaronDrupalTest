@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * Implements template_preprocess_html().
+ */
+function wireframe_preprocess_html(&$variables) {// Get all query parameters from the current request.
+  $query_params = \Drupal::request()->query->all();
+  if (isset($variables['node_type']) && ($node = \Drupal::routeMatch()->getParameter('node')) && $node) {
+
+    // Check if the node has a field_header paragraph set and add a class so the header/etc can adjust.
+    if ($node->hasField('field_header')) {
+      $header_paragraphs = $node->get('field_header')->getValue();
+      if (!empty($header_paragraphs)) {
+        $variables['attributes']['class'][] = 'body--has-header';
+      }
+    }
+
+    $variables['attributes']['class'][] = 'body--node-' . $variables['node_type'];
+    $variables['attributes']['class'][] = 'body--node-' . $node->id();
+  }
+}

@@ -1,0 +1,38 @@
+{% import _self as menus %}
+
+{{ menus.main_menu(items, attributes, 0) }}
+
+{% macro main_menu(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% set list_classes = [
+      'list-none',
+      'p-0',
+      'uppercase',
+      menu_level == 0
+        ? 'flex flex-col gap-4 text-xl font-semibold text-black lg:flex-row lg:flex-wrap lg:items-center lg:gap-8 lg:text-sm'
+        : 'mt-3 space-y-2 border-l border-slate-200 pl-4 text-sm text-slate-600'
+    ] %}
+    {% set list_attributes = (menu_level == 0 ? attributes : create_attribute()).addClass(list_classes) %}
+    <ul{{ list_attributes }}>
+      {% for item in items %}
+        {% set is_top = menu_level == 0 %}
+        {% set link_classes = [
+          is_top
+            ? "relative inline-flex items-center py-1 transition-colors after:absolute after:left-0 after:right-0 after:bottom-0.25 after:h-1 after:content-[''] after:bg-transparent after:transition-all"
+            : 'transition-colors',
+          is_top
+            ? (item.in_active_trail
+              ? 'after:bg-sky-500'
+              : 'hover:after:bg-sky-500')
+        ] %}
+        <li{{ item.attributes.addClass(is_top ? 'relative' : 'ml-4') }}>
+          {{ link(item.title, item.url, { 'class': link_classes }) }}
+          {% if item.below %}
+            {{ menus.main_menu(item.below, create_attribute(), menu_level + 1) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

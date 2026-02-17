@@ -1,0 +1,30 @@
+<?php
+
+use Drupal\Core\Template\Attribute;
+
+/**
+ * Implements template_preprocess_page().
+ */
+function wireframe_preprocess_page(&$variables) {
+  $page_attributes = new Attribute();
+  $page_attributes->addClass('page');
+
+  $content_attributes = new Attribute();
+  $content_attributes->addClass('page__content');
+
+  $node = \Drupal::routeMatch()->getParameter('node');
+
+  if (!($node) || !in_array($node->getType(), ['page'])) {
+    // Containers are handled within paragraphs for pages and inside the node template for projects. In
+    // order for any other page on the site to display correctly, we need to wrap
+    // the content in a container.
+    $content_attributes->addClass('container');
+
+    // This modifier on the page block allows any css changes based on if the page
+    // was contained (max-width) at the page level.
+    $page_attributes->addClass('py-12');
+  }
+
+  $variables['page_attributes'] = $page_attributes;
+  $variables['content_attributes'] = $content_attributes;
+}

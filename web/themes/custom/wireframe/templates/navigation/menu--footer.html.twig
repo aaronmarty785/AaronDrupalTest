@@ -1,0 +1,30 @@
+{% import _self as menus %}
+
+{{ menus.inline_menu(items, attributes, 0) }}
+
+{% macro inline_menu(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% set list_classes = [
+      'list-none',
+      'p-0',
+      'font-semibold',
+      menu_level == 0
+        ? 'flex flex-wrap items-center gap-9'
+        : 'flex flex-wrap items-center gap-9'
+    ] %}
+    {% set list_attributes = (menu_level == 0 ? attributes : create_attribute()).addClass(list_classes) %}
+    <ul{{ list_attributes }}>
+      {% for item in items %}
+        <li{{ item.attributes.addClass('relative') }}>
+          <a class="flex items-center gap-1.5 transition-colors hover:text-white" href="{{ item.url }}">
+            <span>{{ item.title }}</span>
+          </a>
+          {% if item.below %}
+            {{ menus.inline_menu(item.below, create_attribute(), menu_level + 1) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

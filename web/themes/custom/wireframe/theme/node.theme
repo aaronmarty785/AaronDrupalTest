@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * Prepares variables for node teaser templates.
+ */
+function wireframe_preprocess_node__teaser(array &$variables): void {
+  $node = $variables['node'] ?? NULL;
+  $variables['component_props'] = [
+    'headline' => $node->label(),
+    'body' => $node->get('body')->value ?? '',
+    'image' => $node->get('field_image')->entity->uri->value ?? '',
+    'button' => [
+      'url' => $node->toUrl()->toString(),
+      'label' => t('Read more'),
+    ],
+  ];
+}

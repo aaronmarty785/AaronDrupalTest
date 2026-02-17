@@ -1,0 +1,11 @@
+global:
+  version: VERSION
+  css:
+    theme:
+      dist/main.css: {}
+  js:
+    js/menu-toggle.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.ajax
+    - core/once

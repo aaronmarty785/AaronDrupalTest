@@ -1,0 +1,30 @@
+{% set has_image = image is defined and image.url %}
+
+{% set classes = [
+  'card',
+  'relative overflow-hidden',
+] %}
+
+<div {{ attributes.addClass(classes) }}>
+  {% if has_image %}
+    <div class="relative min-h-[240px] overflow-hidden pb-2">
+      <img
+        src="{{ image.url }}"
+        alt="{{ image.alt|default('') }}"
+        class="h-full w-full object-cover"
+        loading="lazy" />
+    </div>
+  {% endif %}
+
+  {% if headline %}
+    <h5>
+      {{ headline }}
+    </h5>
+  {% endif %}
+  
+  {% if subheadline %}
+    <div>
+      {{ subheadline }}
+    </div>
+  {% endif %}
+</div>

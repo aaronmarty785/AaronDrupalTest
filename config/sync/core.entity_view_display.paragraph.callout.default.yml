@@ -1,0 +1,53 @@
+uuid: 7d7d8d02-36c2-4770-8555-2c3450fe98a1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.callout.field_buttons_para
+    - field.field.paragraph.callout.field_content
+    - field.field.paragraph.callout.field_heading_para
+    - field.field.paragraph.callout.field_image
+    - paragraphs.paragraphs_type.callout
+  module:
+    - entity_reference_revisions
+    - text
+id: paragraph.callout.default
+targetEntityType: paragraph
+bundle: callout
+mode: default
+content:
+  field_buttons_para:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_content:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_heading_para:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }

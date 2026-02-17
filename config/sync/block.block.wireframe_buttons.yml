@@ -1,0 +1,25 @@
+uuid: 338ee671-7d7f-4bf5-b701-ddd210406a35
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.buttons
+  module:
+    - system
+  theme:
+    - wireframe
+id: wireframe_buttons
+theme: wireframe
+region: button_navigation
+weight: 0
+provider: null
+plugin: 'system_menu_block:buttons'
+settings:
+  id: 'system_menu_block:buttons'
+  label: Buttons
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

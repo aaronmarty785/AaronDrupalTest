@@ -1,0 +1,51 @@
+uuid: ea70f3c7-ddc1-47fb-9734-7c4f2cf8bd04
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.button.field_button_variant
+    - field.field.paragraph.button.field_link
+    - paragraphs.paragraphs_type.button
+  module:
+    - field_group
+    - link
+third_party_settings:
+  field_group:
+    group_settings:
+      children:
+        - field_button_variant
+      label: Settings
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+id: paragraph.button.default
+targetEntityType: paragraph
+bundle: button
+mode: default
+content:
+  field_button_variant:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 0
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,22 @@
+name: Wireframe
+type: theme
+base theme: false
+description: 'Wireframe theme for rapid prototyping.'
+core_version_requirement: ^11
+version: VERSION
+logo: logo.svg
+libraries:
+  - wireframe/global
+libraries-override:
+  system/base: false
+regions:
+  branding: Branding
+  navigation: Navigation
+  button_navigation: Button Navigation
+  actions: Actions
+  content: Content
+  footer: Footer
+  footer_menu_1: First Footer Menu
+  footer_menu_2: Second Footer Menu
+  footer_menu_3: Third Footer Menu
+  footer_menu_4: Fourth Footer Menu

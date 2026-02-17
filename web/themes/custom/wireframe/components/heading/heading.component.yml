@@ -1,0 +1,31 @@
+name: Heading
+description: 'Heading with semantic and display tag options.'
+status: stable
+props:
+  type: object
+  required:
+    - label
+  properties:
+    label:
+      type: string
+      title: Label
+    tag:
+      type: string
+      default: h2
+      enum:
+        - h1
+        - h2
+        - h3
+        - h4
+        - h5
+        - h6
+    tag_display:
+      type: string
+      enum:
+        - ''
+        - h1
+        - h2
+        - h3
+        - h4
+        - h5
+        - h6

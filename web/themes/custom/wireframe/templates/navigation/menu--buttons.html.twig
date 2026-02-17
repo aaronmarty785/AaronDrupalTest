@@ -1,0 +1,29 @@
+{% import _self as menus %}
+
+{{ menus.button_menu(items, attributes, 0) }}
+
+{% macro button_menu(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% set list_classes = [
+      'list-none',
+      'p-0',
+      menu_level == 0 ? 'flex flex-wrap gap-4 items-center' : 'ml-4 space-y-2'
+    ] %}
+    {% set list_attributes = (menu_level == 0 ? attributes : create_attribute()).addClass(list_classes) %}
+    <ul{{ list_attributes }}>
+      {% for item in items %}
+        <li{{ item.attributes.addClass('m-0 w-full lg:w-auto') }}>
+          {{ include('wireframe:button', {
+            label: item.title,
+            url: item.url,
+            variant: 'primary',
+          }, with_context = false) }}
+          {% if item.below %}
+            {{ menus.button_menu(item.below, create_attribute(), menu_level + 1) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

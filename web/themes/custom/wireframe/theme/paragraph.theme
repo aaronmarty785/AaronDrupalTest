@@ -1,0 +1,68 @@
+<?php
+
+use Drupal\Core\Url;
+
+/**
+ * Prepares variables for heading paragraph templates.
+ */
+function wireframe_preprocess_paragraph__heading(array &$variables): void {
+  $paragraph = $variables['paragraph'] ?? NULL;
+
+  $variables['component_props'] = [
+    'label' => $paragraph->get('field_headline')->value ?? NULL,
+    'tag' => $paragraph->get('field_heading_tag')->value ?? 'h2',
+    'tag_display' => '',
+  ];
+}
+
+/**
+ * Prepares variables for heading paragraph templates.
+ */
+function wireframe_preprocess_paragraph__button(array &$variables): void {
+  $paragraph = $variables['paragraph'] ?? NULL;
+
+  $uri = $paragraph->get('field_link')->first()->get('uri')->getValue();
+  $variables['component_props'] = [
+    'url' => Url::fromUri($uri)->toString() ?? NULL,
+    'label' => $paragraph->get('field_link')->first()->get('title')->getValue() ?? NULL,
+    'variant' => $paragraph->get('field_button_variant')->value ?? 'primary',
+  ];
+}
+
+/**
+ * Prepares variables for callout paragraph templates.
+ */
+function wireframe_preprocess_paragraph__callout(array &$variables): void {
+  $paragraph = $variables['paragraph'] ?? NULL;
+
+  $heading = $paragraph->get('field_heading_para')->first()->entity ?? NULL;
+  $buttons_para = $paragraph->get('field_buttons_para') ?? NULL;
+  $button_list = [];
+  if (!empty($buttons_para)) {
+    $buttons = $buttons_para->referencedEntities();
+    foreach ($buttons as $button) {
+      $button_list[] = [
+        'label' => $button->get('field_link')->first()->get('title')->getValue() ?? NULL,
+        'url' => Url::fromUri($button->get('field_link')->first()->get('uri')->getValue())->toString() ?? NULL,
+        'variant' => $button->get('field_button_variant')->value ?? 'primary',
+      ];
+    }
+  }
+  $image_uri = $paragraph->get('field_image')->entity->get('field_media_image')->entity->uri->value ?? '';
+  if ($image_uri) {
+    $image_uri = \Drupal::service('file_url_generator')->generateString($image_uri);
+  }
+  $variables['component_props'] = [
+    'heading' => [
+      'label' => $heading->get('field_headline')->value ?? NULL,
+      'tag' => $heading->get('field_heading_tag')->value ?? 'h2',
+      'tag_display' => '',
+    ],
+    'body' => $paragraph->get('field_content')->value ?? NULL,
+    'image' => [
+      'url' => $image_uri,
+      'alt' => $paragraph->get('field_image')->entity->get('field_media_image')->first()->alt ?? '',
+    ],
+    'buttons' => $button_list,
+  ];
+}

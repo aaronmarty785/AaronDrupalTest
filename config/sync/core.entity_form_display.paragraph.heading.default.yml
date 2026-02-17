@@ -1,0 +1,51 @@
+uuid: abca04a7-1699-4ebf-b78f-69daee35afdd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.heading.field_heading_tag
+    - field.field.paragraph.heading.field_headline
+    - paragraphs.paragraphs_type.heading
+  module:
+    - field_group
+    - text
+third_party_settings:
+  field_group:
+    group_settings:
+      children:
+        - field_heading_tag
+      label: Settings
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+id: paragraph.heading.default
+targetEntityType: paragraph
+bundle: heading
+mode: default
+content:
+  field_heading_tag:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_headline:
+    type: text_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

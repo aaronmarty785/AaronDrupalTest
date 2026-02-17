@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Theme override for a branding block.
+ *
+ * Each branding element variable (logo, name, slogan) is only available if
+ * enabled in the block configuration.
+ *
+ * Available variables:
+ * - site_logo: Logo for site as defined in Appearance or theme settings.
+ * - site_name: Name for site as defined in Site information settings.
+ * - site_slogan: Slogan for site as defined in Site information settings.
+ */
+#}
+
+{% set site_logo_url = site_logo ? file_url(site_logo) : '' %}
+<a href="{{ path('<front>') }}" rel="home" class="inline-block">
+  {% if site_logo %}
+    <div class="max-w-29.75 lg:max-w-43.75">
+      <img class="h-full w-full object-contain" src="{{ site_logo_url }}" alt="{{ site_name }}" />
+    </div>
+  {% endif %}
+
+  {% if site_name %}
+    <h1 class="sr-only">{{ site_name }}</h1>
+  {% endif %}
+</a>
+
+{% if site_slogan %}
+  <div class="text-sm">{{ site_slogan }}</div>
+{% endif %}

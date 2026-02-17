@@ -1,0 +1,37 @@
+uuid: c6d67dc3-06e6-4538-83f7-f6a41610f528
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading_para
+    - paragraphs.paragraphs_type.callout
+    - paragraphs.paragraphs_type.heading
+  module:
+    - entity_reference_revisions
+id: paragraph.callout.field_heading_para
+field_name: field_heading_para
+entity_type: paragraph
+bundle: callout
+label: Heading
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      heading: heading
+    negate: 0
+    target_bundles_drag_drop:
+      callout:
+        weight: 4
+        enabled: false
+      heading:
+        weight: 5
+        enabled: true
+      section:
+        weight: 6
+        enabled: false
+field_type: entity_reference_revisions

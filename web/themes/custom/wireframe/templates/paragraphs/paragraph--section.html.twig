@@ -1,0 +1,22 @@
+{% set background_color = 'bg-white' %}
+{% if paragraph.field_background_color.value is not empty %}
+  {% if paragraph.field_background_color.value == 'light_gray' %}
+    {% set background_color = 'bg-gray-100' %}
+  {% endif %}
+{% endif %}
+
+{%
+  set classes = [
+    background_color,
+  ]
+%}
+
+{% set container_attributes = create_attribute() %}
+
+{% block paragraph %}
+  <div{{attributes.addClass(classes)}}>
+    <div{{container_attributes.addClass('container','relative','z-10', 'py-12')}}>
+      {{ content }}
+    </div>
+  </div>
+{% endblock paragraph %}

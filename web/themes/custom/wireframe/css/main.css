@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Content sources — explicit paths for Drupal template scanning */
+@source "../components/**/*.twig";
+@source "../templates/**/*.html.twig";
+@source "../components/**/*.stories.json";
+@source "../components/**/*.stories.yml";
+
+/* Safelist — force-include dynamically-used classes */
+@source inline("hidden bg-gray-100 max-w-none pt-4 pt-8 pt-10 pt-14 pt-20 pt-24 pt-38 pb-4 pb-8 pb-10 pb-14 pb-20 pb-24 pb-38 gap-4 gap-8 gap-10 gap-14 gap-20 gap-24 gap-38 before:bg-black/25 before:bg-black/50 before:bg-black/75");
+
+@theme {
+  /* Breakpoints */
+  --breakpoint-mobile: 400px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1440px;
+
+  /* Default body and heading fonts */
+  /* --font-body: var(--font-museo-sans);
+  --font-heading: var(--font-museo-sans); */
+  /* --default-font-family: var(--font-museo-sans); */
+}
+
+@theme {
+  /* Colors */
+  --color-primary: #3b71ca;
+  --color-secondary: #9fa6b2;
+  --color-tertiary: #f9fafb;
+  --color-body: #000000;
+  --color-body-bg: #ffffff;
+  --color-h1: #1f2937;
+  --color-h2: #1f2937;
+  --color-h3: #1f2937;
+  --color-h4: #1f2937;
+  --color-success: #14a44d;
+  --color-warning: #e4a11b;
+  --color-error: #dc4c64;
+
+  /* Text sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+}
+
+.visually-hidden {
+  @apply sr-only;
+}
+
+.container {
+  @apply mx-auto px-4 max-w-309.5;
+}
+
+/* @todo some of these styles should probbably be moved to component classes (bg color, etc) to allow richtext to render normally. */
+@layer base {
+  h2 {
+    @apply text-[40px] lg:text-[44px] font-extrabold uppercase leading-12 lg:leading-14;
+  }
+
+  h1 {
+    @apply text-[56px] lg:text-[70px] font-extrabold uppercase leading-14 lg:leading-20;
+  }
+}
+

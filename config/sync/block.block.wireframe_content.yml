@@ -1,0 +1,22 @@
+uuid: d81ae5ad-7a93-471d-96c1-c0a5b71a0fc3
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - wireframe
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: wireframe_content
+theme: wireframe
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

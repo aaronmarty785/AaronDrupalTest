@@ -1,0 +1,20 @@
+name: Card
+description: 'Flexible card for displaying image with content.'
+status: stable
+props:
+  type: object
+  properties:
+    image:
+      type: object
+      title: Image
+      properties:
+        url:
+          type: string
+        alt:
+          type: string
+    headline:
+      type: string
+      title: Headline
+    subheadline:
+      type: string
+      title: Subheadline

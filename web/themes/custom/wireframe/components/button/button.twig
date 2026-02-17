@@ -1,0 +1,40 @@
+{% set variants = {
+  primary: 'bg-blue-600 text-white border-2 border-blue-600 hover:bg-blue-700 hover:border-blue-700 focus-visible:ring-blue-700',
+  secondary: 'bg-white text-blue-600 border-2 border-blue-600 hover:bg-blue-700 hover:border-blue-700 hover:text-white focus-visible:ring-blue-700'
+} %}
+
+{% set sizes = {
+  sm: 'text-sm px-4 py-1.5',
+  md: 'text-base px-6 py-2.5',
+  lg: 'text-lg px-8 py-3.5'
+} %}
+
+{% set element = url ? 'a' : 'button' %}
+{% set component_attributes = attributes|default(create_attribute()) %}
+{% set href = url ? (url.toString is defined ? url.toString() : url) : false %}
+{% set classes = [
+  'inline-flex items-center gap-2 font-semibold transition-colors',
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+  variants[variant]|default(variants.primary),
+  sizes[size]|default(sizes.md),
+] %}
+{% set component_attributes = component_attributes.addClass(classes) %}
+{% set has_icon = slots is defined and slots.icon %}
+
+<div>
+  {% if element == 'a' %}
+    <a href="{{ href }}" {{ component_attributes }}>
+      {% if has_icon %}
+        <span class="inline-flex shrink-0">{{ slots.icon }}</span>
+      {% endif %}
+      <span>{{ label }}</span>
+    </a>
+  {% else %}
+    <button type="{{ type|default('button') }}" {{ component_attributes }}>
+      {% if has_icon %}
+        <span class="inline-flex shrink-0">{{ slots.icon }}</span>
+      {% endif %}
+      <span>{{ label }}</span>
+    </button>
+  {% endif %}
+</div>
