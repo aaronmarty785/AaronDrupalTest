@@ -142,6 +142,9 @@ echo ""
 # Step 9: Extract files
 echo -e "${YELLOW}Step 9: Extracting files...${NC}"
 if [ -f "files.zip" ]; then
+    # Remove existing files directory if it exists
+    rm -rf web/sites/default/files
+    
     # Create files directory if it doesn't exist
     mkdir -p web/sites/default/files
 
